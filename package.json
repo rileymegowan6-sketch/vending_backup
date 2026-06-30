@@ -1,0 +1,18 @@
+{
+  "name": "grab_n_go_charging_logic",
+  "version": "1.0.0",
+  "description": "",
+  "main": "charging_logic.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@bratbit/onoff": "^1.0.7",
+    "pigpio": "^3.3.1",
+    "rpi-io": "^2.1.5"
+  }
+}
