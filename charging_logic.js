@@ -3,7 +3,7 @@ import { HX711 } from "./HX711.js";
 const backend_url = 'https://czfxjgsspdoyteliupfb.supabase.co/functions/v1/authorize-payment';
 
 
-async function capture_payment(payment_intent_id, amount) {
+async function capture_payment(payment_intent_id, weight_0) {
     const response = await fetch(backend_url, {
         method: "POST",
         headers: {
@@ -12,7 +12,7 @@ async function capture_payment(payment_intent_id, amount) {
         body: JSON.stringify({
             action: "capture",
             payment_intent_id,
-            amount,
+            weight_0,
         }),
     });
 
@@ -127,22 +127,9 @@ async function terminal_request() {
 //const card_info = await terminal_request();
 //console.log("CARD READY FOR USER", card_info)
 
-hardware_logic()
 
-function waitForWeight(scale, threshold = 5) {
-    return new Promise((resolve) => {
-        const interval = setInterval(() => {
-            const weight = scale.getUnits(20);
 
-            console.log(`${weight.toFixed(1)} g`);
 
-            if (weight > threshold) {
-                clearInterval(interval);
-                resolve(weight);
-            }
-        }, 200);
-    });
-}
 
 // Reed Switch Function
 
@@ -192,6 +179,10 @@ function waitForDoorCycle() {
     });
 }
 
+// Items Taken
+
+
+
 // Load Cell Functions 
 
 const SCALE_FACTOR = 26.958875739644903;
@@ -208,28 +199,25 @@ async function save_load() {
 
 async function hardware_logic(card_info) {
 
-    // capture_payment(card_info.payment_intent_id, 50)
+    
     
     await tare_load()
 
     await waitForDoorCycle()
 
-    await save_load()
+    const weight_0 = await save_load()
+
+    console.log(weight_0)
+
+    const payment = await capture_payment(card_info.payment_intent_id, weight_0)
+
+    console.log(payment)
     
-    /*const SCALE_FACTOR = 26.958875739644903;
 
-    const scale = new HX711(17, 27);
-
-    console.log("Remove all weight...");
-    scale.tare(1);
-    scale.setScale(SCALE_FACTOR);
-
-    console.log("Waiting for weight...");
-
-    const weight = await waitForWeight(scale);
-
-    console.log(`Captured weight: ${weight.toFixed(1)} g`);*/
 };
+
+const card_info = await terminal_request();
+console.log("CARD READY FOR USER", card_info)
 
 /* 
 
