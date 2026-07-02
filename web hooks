@@ -1,0 +1,41 @@
+//WEBHOOKS
+
+const alert_webhook = "https://discord.com/api/webhooks/1522337320957903012/r5tW_xuFuErNESTsnY-hpVD3FG7Y1vLCHgld8PD1bAQgCmh3Pgy45Q-5jKHOgOYVfLn9";
+const payment_webhook = "https://discord.com/api/webhooks/1522341260663328838/RUY3kPQdh7uncg-K5yB_PLUPhXn5LmCcFAlqHrrEWwtuiyFsxL-HZcLi-uMXBdCoWA9f";
+const critical_alert = "https://discord.com/api/webhooks/1522345762329985125/sBArW4Jf1cdk_WlhX_i64a4g2-OdEblqBBzt8Wgiy37Zgogx-diWwGQHbrGDNgOY4T8V";
+
+async function alert_webhook_function(message) {
+    await fetch(alert_webhook, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            content: "ALERT:", message,
+        }),
+    });
+}
+
+async function payment_webhook_function(message) {
+    await fetch(payment_webhook, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            content: "Payment:", message,
+        }),
+    });
+}
+
+async function critical_alert_webhook_function(message) {
+    await fetch(payment_webhook, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            content: "Payment:", message,
+        }),
+    });
+}
